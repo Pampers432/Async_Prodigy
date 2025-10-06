@@ -1,27 +1,30 @@
-﻿namespace Async_Prodigy
+﻿using System.Diagnostics;
+
+namespace Async_Prodigy
 {
     internal class Program
     {
         static async Task Main(string[] args)
         {
+            var timerSync = Stopwatch.StartNew();
+
             ProcessData("file1");
             ProcessData("file2");
             ProcessData("file3");
 
-            await ProcessDataAsync("file4");
-            await ProcessDataAsync("file5");
-            await ProcessDataAsync("file6");
+            timerSync.Stop();
+            Console.WriteLine($"Синхронная обработка заняла: {timerSync.Elapsed.TotalSeconds} секунд\n");
 
-            // Или так
+            var timerAsync = Stopwatch.StartNew();
 
             var file4 = ProcessDataAsync("file4");
             var file5 = ProcessDataAsync("file5");
             var file6 = ProcessDataAsync("file6");
-            
-            await file4;
-            await file5;
-            await file6;
 
+            await Task.WhenAll(file4, file5, file6);
+
+            timerAsync.Stop();
+            Console.WriteLine($"Асинхронная обработка заняла: {timerAsync.Elapsed.TotalSeconds} секунд");
         }
 
         static void ProcessData(string dataName)
