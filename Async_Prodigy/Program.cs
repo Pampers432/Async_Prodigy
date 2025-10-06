@@ -13,7 +13,6 @@ namespace Async_Prodigy
             ProcessData("file3");
 
             timerSync.Stop();
-            Console.WriteLine($"Синхронная обработка заняла: {timerSync.Elapsed.TotalSeconds} секунд\n");
 
             var timerAsync = Stopwatch.StartNew();
 
@@ -24,7 +23,7 @@ namespace Async_Prodigy
             await Task.WhenAll(file4, file5, file6);
 
             timerAsync.Stop();
-            Console.WriteLine($"Асинхронная обработка заняла: {timerAsync.Elapsed.TotalSeconds} секунд");
+            Console.WriteLine($"Синхронная обработка заняла: {timerSync.Elapsed.TotalSeconds} секунд\n Асинхронная обработка заняла: {timerAsync.Elapsed.TotalSeconds} секунд");
         }
 
         static void ProcessData(string dataName)
